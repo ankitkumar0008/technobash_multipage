@@ -4,6 +4,23 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --bg-primary: #dfdff0;
+  --bg-secondary: #ffffff;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dark {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -11,8 +28,10 @@ html {
 body {
   width: 100dvw;
   overflow-x: hidden;
-  background-color: #dfdff0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   font-family: "General Sans", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 @layer base {
@@ -44,15 +63,18 @@ body {
 
 @layer utilities {
   .border-hsla {
-    @apply border border-white/20;
+    @apply border transition-colors duration-300;
+    border-color: var(--border-color);
   }
 
   .nav-hover-btn {
-    @apply relative ms-10 font-general text-xs uppercase text-blue-50 after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-neutral-800 after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.65_0.05_0.36_1)] hover:after:origin-bottom-left hover:after:scale-x-100 dark:after:bg-white cursor-pointer ml-[50px];
+    @apply relative ms-10 font-general text-xs uppercase text-blue-50 after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-neutral-800 after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.65_0.05_0.36_1)] hover:after:origin-bottom-left hover:after:scale-x-100 dark:after:bg-white cursor-pointer;
   }
 
   .floating-nav {
-    @apply bg-black rounded-lg border;
+    @apply bg-opacity-90 rounded-lg border backdrop-blur-md transition-colors duration-300;
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
   }
 
   .absolute-center {
@@ -66,18 +88,21 @@ body {
   .mask-clip-path {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
-
+ 
   .special-font b {
-    font-family: "Zentry";
+    font-family: "zentry";
     font-feature-settings: "ss01" on;
   }
 
   .hero-heading {
-    @apply uppercase font-zentry font-black text-3xl sm:text-5xl md:text-6xl lg:text-[8rem];
+    @apply uppercase font-zentry font-black text-3xl sm:text-5xl md:text-6xl lg:text-[8rem] transition-colors duration-300;
+    color: var(--text-primary);
   }
   
   .about-subtext {
-    @apply absolute bottom-[-80dvh] left-1/2 w-full max-w-96 -translate-x-1/2 text-center font-circular-web text-lg md:max-w-[34rem];
+    @apply absolute bottom-[-80dvh] left-1/2 w-full max-w-96 -translate-x-1/2 text-center text-lg md:max-w-[34rem] transition-colors duration-300;
+    font-family: "circular-web", sans-serif;
+    color: var(--text-primary);
   }
 
   .about-image {
@@ -85,19 +110,26 @@ body {
   }
 
   .animated-title {
-    @apply flex flex-col gap-1 text-7xl uppercase leading-[.8] text-white sm:px-32 md:text-[6rem];
+    @apply flex flex-col gap-1 text-7xl uppercase leading-[.8] sm:px-32 md:text-[6rem] transition-colors duration-300;
+    font-family: "zentry", sans-serif;
+    color: var(--text-primary);
   }
 
   .animated-title2 {
-    @apply flex flex-col gap-1 text-[40px] uppercase leading-[.8] text-white sm:px-32 ;
+    @apply flex flex-col gap-1 text-[40px] uppercase leading-[.8] sm:px-32 transition-colors duration-300;
+    font-family: "zentry", sans-serif;
+    color: var(--text-primary);
   }
 
   .animated-title3 {
-    @apply flex flex-col gap-1 text-[100px] uppercase leading-[.8] text-white sm:px-32 mt-[100px] ;
+    @apply flex flex-col gap-1 text-[100px] uppercase leading-[.8] sm:px-32 mt-24 transition-colors duration-300;
+    font-family: "zentry", sans-serif;
+    color: var(--text-primary);
   }
 
   .animated-word {
-    @apply special-font font-zentry font-black opacity-0;
+    @apply special-font font-black opacity-0;
+    font-family: "zentry", sans-serif;
     transform: translate3d(10px, 51px, -60px) rotateY(60deg) rotateX(-40deg);
     transform-origin: 50% 50% -150px !important;
     will-change: opacity, transform;
@@ -112,7 +144,9 @@ body {
   }
 
   .bento-title {
-    @apply uppercase md:text-6xl text-4xl font-black font-zentry;
+    @apply uppercase md:text-6xl text-4xl font-black transition-colors duration-300;
+    font-family: "zentry", sans-serif;
+    color: var(--text-primary);
   }
 
   .story-img-container {
@@ -131,7 +165,8 @@ body {
   }
 
   .gallery-img-container {
-    @apply size-64 overflow-hidden bg-violet-300;
+    @apply size-64 overflow-hidden rounded-lg transition-colors duration-300;
+    background-color: var(--bg-secondary);
   }
 
   .gallery-img {
@@ -156,7 +191,8 @@ body {
 }
 
 .indicator-line {
-  @apply h-1 w-px rounded-full bg-white transition-all duration-200 ease-in-out;
+  @apply h-1 w-px rounded-full transition-all duration-200 ease-in-out;
+  background-color: var(--text-primary);
 }
 
 .indicator-line.active {
@@ -179,8 +215,6 @@ body {
   }
 }
 
-/* From Uiverse.io by G4b413l */
-/* https://uiverse.io/G4b413l/tidy-walrus-92 */
 .three-body {
   --uib-size: 35px;
   --uib-speed: 0.8s;
