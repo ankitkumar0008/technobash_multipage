@@ -34,7 +34,7 @@ const Contact = () => {
         <div className="flex flex-col items-center text-center relative z-10 ">
           <AnimatedTitle2 
             title="TITLE SPONSOR"
-            className="special-font !md:text-[6.2rem] w-full font-zentry !text-5xl !font-black !leading-[.9] font-[400] text-[45px]"
+            className="special-font !md:text-[6.2rem] w-full font-zentry !text-5xl !font-black !leading-[.9] text-[45px]"
           />
         </div>
 
